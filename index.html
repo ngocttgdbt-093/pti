@@ -215,7 +215,7 @@
     </div>
   </form>
 </dialog>
-<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.2-20261211</span></div>
+<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.3-20261217</span></div>
 </div>
 <script>
 /**
@@ -827,7 +827,7 @@ function choosePdfExportMode(){
 async function saveDraftBeforePdf(){
   const pageDefs=state.pageDefs;
   const imageCount=pageDefs.reduce((count,page)=>count+page.pageItems.length,0);
-  if(imageCount<30)return;
+  if(imageCount<=50)return;
 
   const dialog=$('pdfDraftDialog');
   const hasSearchKey=$('bks').value.trim()||$('hoso').value.trim();
