@@ -42,7 +42,9 @@
 /* PTI-specific Drive controls: preserve the current PTI interface. */
 .driveBox>div:first-child,.driveBox .driveRow>*:not(#driveSaveDraft),.driveBox>:not(.driveRow){display:none!important}
 /* Local-save feedback must remain visible even though Drive upload controls are hidden. */
-.driveBox #driveProgress:not(.hidden){display:block!important}
+.driveBox #driveProgress:not(.hidden),.driveBox #openLoadBox:not(.hidden){display:block!important}
+.searchTable .recordOpenPrimary{display:block!important;visibility:visible!important;opacity:1!important;margin-top:8px;width:100%;min-width:0;white-space:normal!important}
+@media(max-width:650px){.searchTable td[data-label="Thao tác"]{display:none!important}}
 .driveBox #driveId:not(.hidden){display:block!important}
 .driveBox #driveState{display:inline-flex!important}
 .driveBox .driveRow{display:flex!important}
@@ -64,9 +66,22 @@
 .caption-tool-bar .btn.on{background:#075d39;color:#fff}
 .caption-tool-hint{font-size:12px;color:#65736b}
 .caption-selection-rect{position:fixed;border:2px solid #16834a;background:rgba(22,131,74,.12);pointer-events:none;z-index:30;display:none}
-.caption-context-menu{position:fixed;z-index:99999;min-width:205px;padding:5px;background:#fff;border:1px solid #ccd8d0;border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.caption-context-menu{position:fixed;z-index:99999;min-width:148px;padding:5px;background:#fff;border:1px solid #ccd8d0;border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .caption-context-menu button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px;border-radius:6px;cursor:pointer;color:#20352a}
 .caption-context-menu button:hover{background:#eaf6ef}
+.caption-context-menu .caption-context-delete{color:#b4232c}
+.caption-context-menu .caption-context-delete:hover{background:#fff0f0;color:#a31620}
+.caption-delete-backdrop{position:fixed;inset:0;z-index:100000;background:rgba(17,35,26,.34);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.caption-delete-dialog{width:min(390px,100%);overflow:hidden;border:1px solid #d8e6dd;border-radius:16px;background:#fff;box-shadow:0 24px 70px rgba(12,52,32,.24)}
+.caption-delete-head{padding:17px 20px 12px;background:linear-gradient(135deg,#fff9f8,#fff);border-bottom:1px solid #f0e2df}
+.caption-delete-icon{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#fff0ef;color:#b4232c;font-size:19px;margin-bottom:9px}
+.caption-delete-title{font-size:17px;font-weight:750;color:#17382b}
+.caption-delete-body{padding:15px 20px 18px;color:#526158;font-size:13px;line-height:1.6}
+.caption-delete-count{display:inline-flex;margin-top:9px;padding:5px 9px;border-radius:8px;background:#fff1f0;color:#b4232c;font-weight:750}
+.caption-delete-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 16px;background:#fbfdfc}
+.caption-delete-actions button{border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #d4dfd8}
+.caption-delete-cancel{background:#fff;color:#526158}
+.caption-delete-confirm{background:linear-gradient(135deg,#c43a3a,#a91f28);color:#fff;border-color:#b4232c!important;box-shadow:0 4px 12px rgba(180,35,44,.16)}
 .caption-dialog-backdrop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,28,21,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .caption-dialog-backdrop[hidden]{display:none!important}
 .caption-dialog{width:min(520px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#fff;border:1px solid #d7e6dd;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.28);color:#20352a}
@@ -182,10 +197,10 @@
 <div class="status" style="margin-top:0"><b>Quy trình:</b> Chọn ảnh cho từng nội dung → <b>Lưu & thêm nội dung</b> nếu còn loại ảnh khác → hoặc <b>Kết thúc & xem Preview</b> nếu đã đủ.</div>
 <div class="field" style="margin-top:12px"><label>Nội dung đang làm</label><select id="title"><option>Bản ảnh chi tiết thiệt hại</option><option>Bản ảnh hiện trường</option><option>Giấy tờ có liên quan</option><option>Ảnh xác minh hiện trường</option></select></div><div class="filenameCaptionBox"><label><input id="filenameCaption" type="checkbox"> 🏷️ Lấy tên file làm thuyết minh</label><span>Không chọn: giữ nguyên cách thuyết minh bình thường.</span></div>
 <div id="drop" class="drop" style="margin-top:12px"><div style="font-size:40px">🖼️</div><h2>Kéo thả ảnh vào đây</h2><p>Hoặc dùng nút bên dưới để chọn ảnh trên PC / điện thoại</p>
-<div class="filePick"><label class="filePickBtn" for="files">Chọn ảnh</label><span>Chọn nhiều ảnh</span><input id="files" class="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" multiple></div>
-<div style="height:8px"></div><div class="filePick folderPick"><label class="filePickBtn" for="folder">Chọn thư mục</label><span>Chọn cả thư mục ảnh</span><input id="folder" class="fileInput" type="file" webkitdirectory directory multiple accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif"></div>
-<input id="replaceFile" class="hidden" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif">
-<input id="insertFile" class="hidden" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" multiple>
+<div class="filePick"><label class="filePickBtn" for="files">Chọn ảnh</label><span>Chọn nhiều ảnh</span><input id="files" class="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple></div>
+<div style="height:8px"></div><div class="filePick folderPick"><label class="filePickBtn" for="folder">Chọn thư mục</label><span>Chọn cả thư mục ảnh</span><input id="folder" class="fileInput" type="file" webkitdirectory directory multiple accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"></div>
+<input id="replaceFile" class="hidden" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+<input id="insertFile" class="hidden" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple>
 <p class="muted folderHelp">Ô trên: chọn nhiều ảnh · Ô dưới: <b>chọn thư mục</b> (PC/Chrome/Edge)</p></div>
 <div class="actions"><button id="clear" class="btn red" disabled>🗑 Xóa ảnh của mục này</button></div><div id="status" class="status hidden"></div><div id="captionToolBar" class="caption-tool-bar">
 <button type="button" id="captionSelectMode" class="btn light" aria-pressed="false">▧ Khoanh chọn ảnh</button>
@@ -193,13 +208,13 @@
 <span id="captionToolHint" class="caption-tool-hint">Ctrl/Cmd + nhấp để chọn nhiều ảnh; Shift + nhấp để chọn dải ảnh; bật khoanh chọn để kéo vùng.</span>
 </div>
 <div id="captionSelectionRect" class="caption-selection-rect"></div>
-<div id="captionContextMenu" class="caption-context-menu" hidden><button type="button" id="captionContextBulk">✎ Chú thích gộp ảnh…</button></div>
+<div id="captionContextMenu" class="caption-context-menu" hidden><button type="button" id="captionContextBulk">✎ Chú thích</button><button type="button" id="captionContextDelete" class="caption-context-delete">⌫ Xoá</button></div>
 <div id="grid" class="filegrid"></div>
 <div class="actions"><button id="saveNext" class="btn green" disabled>✓ Lưu mục này & thêm nội dung tiếp theo</button><button id="finish" class="btn dark" disabled>👁 Kết thúc & xem Preview</button></div>
 <div id="groupsBox" style="margin-top:14px"></div>
 </div></section>
 
-<section class="card"><div class="hd">3. Preview & xuất PDF</div><div class="bd"><div id="previewInfo" class="muted">Chưa có preview.</div><div id="preview" class="preview" style="margin-top:10px"></div><div class="actions"><button id="pdf" class="btn dark" disabled>📄 Xuất PDF A4</button><button id="backEdit" class="btn light" style="display:none">✎ Quay lại chỉnh sửa</button><button id="newCase" class="btn green" style="display:none">＋ Làm bản ảnh mới</button></div><div id="pdfWarn" class="pdfWarn hidden"></div><div class="driveBox"><div style="font-weight:700;color:#006f3d;margin-bottom:6px">☁️ Hồ sơ PTI trên Google Drive</div><div class="driveRow"><button type="button" id="driveCreate" class="btn green">☁️ Tạo & lưu hồ sơ Drive</button><button type="button" id="driveSaveProject" class="btn light">💾 Lưu thay đổi hồ sơ</button><button type="button" id="driveSaveDraft" class="btn light">💻 Lưu ảnh tại máy (không tải ảnh lên Drive)</button><span id="driveState" class="driveState">Chưa tạo hồ sơ Drive.</span></div><div id="driveId" class="driveId hidden"></div><div id="driveProgress" class="hidden" style="margin-top:8px;padding:9px 10px;border:1px solid #cfe1d7;border-radius:8px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#176b4b"><span id="driveProgressText">Đang chuẩn bị...</span><strong id="driveProgressPct">0%</strong></div><div style="height:9px;background:#e7efeb;border-radius:999px;overflow:hidden;margin-top:6px"><div id="driveProgressBar" style="height:100%;width:0%;background:#00834a;transition:width .25s ease"></div></div><div id="driveProgressMeta" style="margin-top:5px;font-size:11px;color:#69766f"></div></div><div id="driveUploadMissing" class="driveWarn hidden" style="margin-top:8px;padding:9px 10px;border:1px solid #ead7a5;border-radius:8px;background:#fffaf0"></div><div id="openLoadBox" class="openLoadBox hidden"><div class="openLoadHead"><span id="openLoadText">Đang tải...</span><strong id="openLoadPct">0%</strong></div><div class="openLoadTrack"><div id="openLoadBar" class="openLoadBar"></div></div><div id="openLoadMeta" class="openLoadMeta"></div></div><div class="driveSearchRow" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="driveSearch" class="textInput" placeholder="🔎 Tìm Mã HS, BKS hoặc GĐV (nmn, Ngọc…)"><button type="button" id="driveSearchBtn" class="btn light">🔎 Tìm hồ sơ</button></div><div id="driveSearchResults" style="margin-top:8px"></div></div></section>
+<section class="card"><div class="hd">3. Preview & xuất PDF</div><div class="bd"><div id="previewInfo" class="muted">Chưa có preview.</div><div id="preview" class="preview" style="margin-top:10px"></div><div class="actions"><button id="pdf" class="btn dark" disabled>📄 Xuất PDF A4</button><button id="backEdit" class="btn light" style="display:none">✎ Quay lại chỉnh sửa</button><button id="newCase" class="btn green" style="display:none">＋ Làm bản ảnh mới</button></div><div id="pdfWarn" class="pdfWarn hidden"></div><div class="driveBox"><div style="font-weight:700;color:#006f3d;margin-bottom:6px">☁️ Hồ sơ PTI trên Google Drive</div><div class="driveRow"><button type="button" id="driveCreate" class="btn green">☁️ Tạo & lưu hồ sơ Drive</button><button type="button" id="driveSaveProject" class="btn light">💾 Lưu thay đổi hồ sơ</button><button type="button" id="driveSaveDraft" class="btn light">💻 Lưu ảnh tại máy (không tải ảnh lên Drive)</button><span id="driveState" class="driveState">Chưa lưu hồ sơ tại máy.</span></div><div id="driveId" class="driveId hidden"></div><div id="driveProgress" class="hidden" style="margin-top:8px;padding:9px 10px;border:1px solid #cfe1d7;border-radius:8px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#176b4b"><span id="driveProgressText">Đang chuẩn bị...</span><strong id="driveProgressPct">0%</strong></div><div style="height:9px;background:#e7efeb;border-radius:999px;overflow:hidden;margin-top:6px"><div id="driveProgressBar" style="height:100%;width:0%;background:#00834a;transition:width .25s ease"></div></div><div id="driveProgressMeta" style="margin-top:5px;font-size:11px;color:#69766f"></div></div><div id="driveUploadMissing" class="driveWarn hidden" style="margin-top:8px;padding:9px 10px;border:1px solid #ead7a5;border-radius:8px;background:#fffaf0"></div><div id="openLoadBox" class="openLoadBox hidden"><div class="openLoadHead"><span id="openLoadText">Đang tải...</span><strong id="openLoadPct">0%</strong></div><div class="openLoadTrack"><div id="openLoadBar" class="openLoadBar"></div></div><div id="openLoadMeta" class="openLoadMeta"></div></div><div class="driveSearchRow" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="driveSearch" class="textInput" placeholder="🔎 Tìm Mã HS, BKS hoặc GĐV (nmn, Ngọc…)"><button type="button" id="driveSearchBtn" class="btn light">🔎 Tìm hồ sơ</button></div><div id="driveSearchResults" style="margin-top:8px"></div></div></section>
 <dialog id="pdfDraftDialog" class="localSaveDialog" aria-labelledby="pdfDraftTitle" aria-describedby="pdfDraftText pdfDraftHint">
   <form method="dialog">
     <div class="localSaveHead">
@@ -216,7 +231,7 @@
     </div>
   </form>
 </dialog>
-<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.14-20261222</span></div>
+<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.15-20261222</span></div>
 </div>
 <script>
 /**
@@ -419,6 +434,27 @@
   modeBtn.addEventListener('click',()=>{selectMode=!selectMode;hint.textContent=selectMode?'Đang bật khoanh chọn: giữ chuột trái, kéo qua các ảnh rồi thả.':'Nhấp vùng ảnh để chọn nhiều ảnh; nhấp vùng trắng để bỏ chọn. Có thể giữ Ctrl hoặc bật khoanh vùng.';updateSelectionUI()});
   bulkBtn.addEventListener('click',applyBulkCaption);
   document.getElementById('captionContextBulk').addEventListener('click',()=>{closeMenu();applyBulkCaption()});
+  document.getElementById('captionContextDelete').addEventListener('click',()=>{closeMenu();confirmBulkDelete()});
+  function confirmBulkDelete(){
+    const ids=new Set(selected),targets=cards().filter(card=>ids.has(keyFor(card)));
+    if(!targets.length)return;
+    const backdrop=document.createElement('div');backdrop.className='caption-delete-backdrop';
+    backdrop.innerHTML='<section class="caption-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="captionDeleteTitle"><header class="caption-delete-head"><div class="caption-delete-icon" aria-hidden="true">⌫</div><div class="caption-delete-title" id="captionDeleteTitle">Xác nhận xoá ảnh</div></header><div class="caption-delete-body">Bạn có chắc chắn muốn xoá các ảnh đã chọn khỏi nội dung hiện tại?<div class="caption-delete-count">'+targets.length+' ảnh được chọn</div></div><footer class="caption-delete-actions"><button type="button" class="caption-delete-cancel">Huỷ</button><button type="button" class="caption-delete-confirm">Xoá '+targets.length+' ảnh</button></footer></section>';
+    document.body.appendChild(backdrop);
+    const finish=()=>{backdrop.remove();document.removeEventListener('keydown',onKey)};
+    const onKey=e=>{if(e.key==='Escape')finish()};
+    backdrop.querySelector('.caption-delete-cancel').addEventListener('click',finish);
+    backdrop.addEventListener('click',e=>{if(e.target===backdrop)finish()});
+    backdrop.querySelector('.caption-delete-confirm').addEventListener('click',()=>{
+      const live=new Set(cards().map(keyFor)),valid=new Set([...ids].filter(id=>live.has(id)));
+      if(!valid.size){finish();clearSelection();return}
+      state.current.items=state.current.items.filter(item=>!valid.has(pti093EnsureDragId(item)));
+      finish();clearSelection();render();scheduleAutoDraftSave(true);
+      msg('Đã xoá '+valid.size+' ảnh.',true);
+    });
+    document.addEventListener('keydown',onKey);
+    backdrop.querySelector('.caption-delete-cancel').focus();
+  }
   document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target))closeMenu()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(dragging)endSelection()}});
   grid.addEventListener('click',e=>{
@@ -484,7 +520,7 @@ const state={groups:[],current:{title:'Bản ảnh chi tiết thiệt hại',ite
 const $=id=>document.getElementById(id); const drop=$('drop');
 function formatDateDMY(value){const v=String(value||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}return v;}
 function setDateDMY(value){const v=String(value||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split('-');$('date').value=`${d}/${m}/${y}`;}else $('date').value=v;}
-$('date').addEventListener('input',()=>{const el=$('date');el.setCustomValidity('');const digits=el.value.replace(/\D/g,'').slice(0,8);el.value=digits.length<=2?digits:digits.length<=4?`${digits.slice(0,2)}/${digits.slice(2)}`:`${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4)}`;});
+$('date').addEventListener('input',e=>{const el=$('date');el.setCustomValidity('');const raw=el.value,caret=el.selectionStart??raw.length,digitsBefore=raw.slice(0,caret).replace(/\D/g,'').length,digits=raw.replace(/\D/g,'').slice(0,8),deleting=String(e.inputType||'').startsWith('delete');let formatted=digits.slice(0,2);if(digits.length>2||(!deleting&&digits.length===2))formatted+='/';if(digits.length>2)formatted+=digits.slice(2,4);if(digits.length>4||(!deleting&&digits.length===4))formatted+='/';if(digits.length>4)formatted+=digits.slice(4,8);el.value=formatted;let pos=0,count=0;while(pos<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[pos]))count++;pos++}if(!deleting&&formatted[pos]==='/')pos++;el.setSelectionRange(pos,pos)});
 const dateCalendar=$('dateCalendar');let dateCalView=new Date();dateCalView.setDate(1);
 function dateCalParse(){const m=$('date').value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;const d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));return d.getFullYear()===Number(m[3])&&d.getMonth()===Number(m[2])-1&&d.getDate()===Number(m[1])?d:null;}
 function dateCalRender(){const y=dateCalView.getFullYear(),m=dateCalView.getMonth();$('dateCalTitle').textContent=new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric'}).format(dateCalView);const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset),selected=dateCalParse(),today=new Date();today.setHours(0,0,0,0);let html='';for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,isSelected=selected&&d.toDateString()===selected.toDateString(),isToday=d.toDateString()===today.toDateString();html+=`<button type="button" data-date="${iso}" class="${d.getMonth()!==m?'outside ':''}${isToday?'today ':''}${isSelected?'selected':''}" aria-label="${d.getDate()}">${d.getDate()}</button>`;} $('dateCalDays').innerHTML=html;}
@@ -496,15 +532,35 @@ $('dateCalClear').addEventListener('click',()=>{$('date').value='';$('date').set
 $('dateCalToday').addEventListener('click',()=>{const d=new Date();dateCalSet(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);});
 document.addEventListener('click',e=>{if(!e.target.closest('.dateFieldWrap'))dateCalendar.classList.add('hidden');});
 $('date').addEventListener('blur',()=>{const el=$('date');const v=el.value.trim();if(!v)return;const m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m){el.setCustomValidity('Nhập ngày theo định dạng dd/mm/yyyy');el.reportValidity();return;}const d=Number(m[1]),mo=Number(m[2]),y=Number(m[3]),dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d){el.setCustomValidity('Ngày không hợp lệ. Vui lòng kiểm tra lại.');el.reportValidity();return;}el.setCustomValidity('');});
-const exts=/\.(jpe?g|png|webp|gif)$/i;
-function isSupportedImage(file){return !!file&&exts.test(String(file.name||''))&&(!file.type||/^image\/(jpeg|png|webp|gif)$/i.test(file.type));}
+const exts=/\.(jpe?g|png|webp|gif|heic|heif)$/i;
+async function isSupportedImage(file){
+  if(!file||!exts.test(String(file.name||'')))return false;
+  if(!/\.(heic|heif)$/i.test(file.name))return !file.type||/^image\/(jpeg|png|webp|gif)$/i.test(file.type);
+  // Only accept HEIC/HEIF if this browser can actually decode it locally.
+  const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();return im.naturalWidth>0}catch(e){return false}finally{URL.revokeObjectURL(url)}
+}
 function msg(t,show=true){$('status').textContent=t;$('status').classList.toggle('hidden',!show)}
 function fileBaseName(name){return String(name||'').replace(/\.[^.]+$/, '');}
 function selectedGdv(){let v=$('gdv').value;if(!v)return 'NONAME';if(v==='Nhập tên khác'){let x=$('gdv').dataset.custom||'';if(!x)x=prompt('Nhập tên GĐV / Thụ lý:','');if(x){v=x;$('gdv').dataset.custom=x;localStorage.setItem('pti_gdv_custom',x)}else v='NONAME'}return v}
 // ===== THỨ TỰ ẢNH: LUÔN GIỮ ĐÚNG THỨ TỰ GĐV THÊM ẢNH =====
 // Không đọc EXIF, không đọc ngày chụp và không tự động sắp xếp theo thời gian.
 // addSeq được gán ngay khi GĐV thêm ảnh; ảnh mới luôn nối vào cuối.
-async function addFiles(fs){const candidates=[];let rejected=0;for(const f of fs){if(!isSupportedImage(f)){rejected++;continue;}const key=f.name+'|'+f.size+'|'+f.lastModified;if(!state.current.items.some(x=>x.key===key))candidates.push({file:f,key,caption:state.filenameCaption?fileBaseName(f.name):'',addSeq:++state.addSeq,rotate:0})}if(!candidates.length){msg(rejected?'Không có ảnh hợp lệ. Chỉ nhận JPG/JPEG, PNG, WEBP và GIF.':'Không có ảnh mới để thêm.',true);return}state.current.items.push(...candidates);render();scheduleAutoDraftSave(true);msg(`Đã nhận ${candidates.length} ảnh.${rejected?' Bỏ qua '+rejected+' tệp không hỗ trợ.':''} Thứ tự giữ nguyên theo thứ tự GĐV thêm ảnh.`,true)}
+async function makeImageItems(files){
+  const items=[];let rejected=0;
+  for(const file of files){
+    if(!await isSupportedImage(file)){rejected++;continue}
+    const key=file.name+'|'+file.size+'|'+file.lastModified;
+    items.push({file,key,caption:state.filenameCaption?fileBaseName(file.name):'',addSeq:++state.addSeq,rotate:0});
+  }
+  return {items,rejected};
+}
+async function addFiles(files){
+  const target=state.current;const {items,rejected}=await makeImageItems(files);
+  if(target!==state.current){msg('Nội dung đang làm đã thay đổi. Vui lòng chọn lại ảnh.',true);return}
+  if(!items.length){msg('Không có tệp ảnh hợp lệ. HEIC/HEIF chỉ được nhận nếu trình duyệt đọc được.',true);return}
+  state.current.items.push(...items);render();scheduleAutoDraftSave(true);
+  msg('Đã nhận '+items.length+' ảnh.'+(rejected?' Bỏ qua '+rejected+' tệp không đọc được hoặc không hỗ trợ.':'')+' Thứ tự giữ nguyên theo thứ tự GĐV thêm ảnh.',true);
+}
 $('clear').onclick=()=>{if(!state.current.items.length)return;if(!confirm('Xóa toàn bộ ảnh của nội dung đang làm?'))return;state.current.items=[];render();scheduleAutoDraftSave(true);msg('Đã xóa ảnh của nội dung hiện tại.',true)};
 $('files').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
 $('folder').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
@@ -572,14 +628,32 @@ d.addEventListener('pointermove',e=>{
   const r=target.getBoundingClientRect(),before=e.clientY<r.top+r.height/2;
   target.parentNode.insertBefore(pti093TouchSource,before?target:target.nextSibling);
 });
-d.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&pti093TouchSource===d){e.preventDefault();pti093FinishDrag()}});
+d.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&pti093TouchSource===d){if(d.classList.contains('dragging')){e.preventDefault();pti093FinishDrag()}else{clearTimeout(pti093TouchTimer);pti093TouchTimer=null;pti093TouchSource=null;pti093DragId='';}}});
 d.addEventListener('pointercancel',e=>{if(e.pointerType==='touch'&&pti093TouchSource===d)pti093FinishDrag()});
-const imgBox=document.createElement('div');imgBox.className='imgBox';const im=document.createElement('img');im.src=URL.createObjectURL(it.file);im.style.transform=`rotate(${it.rotate}deg)`;im.onload=()=>URL.revokeObjectURL(im.src);imgBox.appendChild(im);const n=document.createElement('span');n.className='n';n.textContent=i+1;const actions=document.createElement('div');actions.className='thumbActions';const rb=document.createElement('button');rb.className='replace';rb.textContent='🖼️';rb.title='Thay ảnh nhưng giữ nguyên vị trí và thuyết minh';rb.onclick=()=>{state.replaceIndex=i;$('replaceFile').click()};const rot=document.createElement('button');rot.className='rotate';rot.textContent='↻';rot.title='Xoay ảnh 90°';rot.onclick=()=>{it.rotate=(it.rotate+90)%360;render();scheduleAutoDraftSave(true);msg(`Ảnh số ${i+1} đã xoay ${it.rotate}°.`,true)};const ins=document.createElement('button');ins.className='insert';ins.textContent='＋';ins.title='Chèn ảnh mới ngay sau ảnh này';ins.onclick=()=>{state.insertIndex=i;$('insertFile').click()};const vw=document.createElement('button');vw.className='view';vw.textContent='👁';vw.title='Xem ảnh kích thước lớn';vw.onclick=()=>openImageViewer(i,vw);const b2=document.createElement('button');b2.className='del2';b2.textContent='🗑';b2.title='Xóa ảnh';b2.onclick=()=>{state.current.items.splice(i,1);render();scheduleAutoDraftSave(true)};actions.append(rb,rot,ins,vw,b2);const ta=document.createElement('textarea');ta.placeholder='Thuyết minh ảnh (tùy chọn)…';ta.value=it.caption;ta.oninput=()=>{it.caption=ta.value;scheduleAutoDraftSave(false)};ta.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const fields=[...document.querySelectorAll('#grid textarea')];const index=fields.indexOf(ta);const target=fields[index+(e.shiftKey?-1:1)];if(target){e.preventDefault();target.focus()}});d.append(imgBox,n,actions,ta);g.appendChild(d)});const has=state.current.items.length>0;$('clear').disabled=!has;$('saveNext').disabled=!has;$('finish').disabled=!has&&!state.groups.length;renderGroups()}function renderGroups(){const box=$('groupsBox');box.innerHTML='';if(!state.groups.length){box.innerHTML='<div class="muted">Chưa có nội dung nào được lưu. Bạn có thể chỉ làm 1 nội dung và bấm “Kết thúc & xem Preview”.</div>';return}const h=document.createElement('div');h.className='muted';h.style.fontWeight='700';h.textContent='Các nội dung đã lưu';box.appendChild(h);state.groups.forEach((gr,i)=>{const d=document.createElement('div');d.style.cssText='margin-top:8px;padding:10px;border:1px solid #dbe4df;border-radius:8px;background:#fbfdfc;display:flex;justify-content:space-between;align-items:center;gap:8px';const sp=document.createElement('span');sp.innerHTML=`<b>${i+1}. ${gr.title}</b> · ${gr.items.length} ảnh`;const b=document.createElement('button');b.className='btn light';b.textContent='✎ Sửa';b.onclick=()=>editGroup(i);d.append(sp,b);box.appendChild(d)})}
+const imgBox=document.createElement('div');imgBox.className='imgBox';const im=document.createElement('img');im.src=URL.createObjectURL(it.file);im.style.transform=`rotate(${it.rotate}deg)`;im.onload=()=>URL.revokeObjectURL(im.src);imgBox.appendChild(im);const n=document.createElement('span');n.className='n';n.textContent=i+1;const actions=document.createElement('div');actions.className='thumbActions';const rb=document.createElement('button');rb.className='replace';rb.textContent='🖼️';rb.title='Thay ảnh nhưng giữ nguyên vị trí và thuyết minh';rb.onclick=()=>{state.replaceIndex=i;$('replaceFile').click()};const rot=document.createElement('button');rot.className='rotate';rot.textContent='↻';rot.title='Xoay ảnh 90°';rot.onclick=()=>{it.rotate=(it.rotate+90)%360;render();scheduleAutoDraftSave(true);msg(`Ảnh số ${i+1} đã xoay ${it.rotate}°.`,true)};const ins=document.createElement('button');ins.className='insert';ins.textContent='＋';ins.title='Chèn ảnh mới ngay sau ảnh này';ins.onclick=()=>{state.insertIndex=i;$('insertFile').click()};const vw=document.createElement('button');vw.className='view';vw.textContent='👁';vw.title='Xem ảnh kích thước lớn';vw.onclick=()=>openImageViewer(i,vw);const b2=document.createElement('button');b2.className='del2';b2.textContent='🗑';b2.title='Xóa ảnh';b2.onclick=()=>{state.current.items.splice(i,1);render();scheduleAutoDraftSave(true)};actions.append(rb,rot,ins,vw,b2);const ta=document.createElement('textarea');ta.placeholder='Thuyết minh ảnh (tùy chọn)…';ta.value=it.caption;ta.oninput=()=>{it.caption=ta.value;scheduleAutoDraftSave(false)};ta.addEventListener('blur',()=>{const tools=window.CaptionTools093;if(!tools||typeof tools.normalizeCaption!=='function')return;const normalized=tools.normalizeCaption(ta.value);if(normalized!==ta.value){ta.value=normalized;ta.dispatchEvent(new Event('input',{bubbles:true}));}});ta.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const fields=[...document.querySelectorAll('#grid textarea')];const index=fields.indexOf(ta);const target=fields[index+(e.shiftKey?-1:1)];if(target){e.preventDefault();target.focus()}});d.append(imgBox,n,actions,ta);g.appendChild(d)});const has=state.current.items.length>0;$('clear').disabled=!has;$('saveNext').disabled=!has;$('finish').disabled=!has&&!state.groups.length;renderGroups()}function renderGroups(){const box=$('groupsBox');box.innerHTML='';if(!state.groups.length){box.innerHTML='<div class="muted">Chưa có nội dung nào được lưu. Bạn có thể chỉ làm 1 nội dung và bấm “Kết thúc & xem Preview”.</div>';return}const h=document.createElement('div');h.className='muted';h.style.fontWeight='700';h.textContent='Các nội dung đã lưu';box.appendChild(h);state.groups.forEach((gr,i)=>{const d=document.createElement('div');d.style.cssText='margin-top:8px;padding:10px;border:1px solid #dbe4df;border-radius:8px;background:#fbfdfc;display:flex;justify-content:space-between;align-items:center;gap:8px';const sp=document.createElement('span');sp.innerHTML=`<b>${i+1}. ${gr.title}</b> · ${gr.items.length} ảnh`;const b=document.createElement('button');b.className='btn light';b.textContent='✎ Sửa';b.onclick=()=>editGroup(i);d.append(sp,b);box.appendChild(d)})}
 function editGroup(i){if(state.current.items.length){if(!confirm('Mục hiện tại chưa lưu. Bỏ mục hiện tại để sửa mục đã lưu?'))return}state.current={title:state.groups[i].title,items:state.groups[i].items};state.filenameCaption=false;$('filenameCaption').checked=false;$('filenameCaption').closest('.filenameCaptionBox').classList.remove('on');state.groups.splice(i,1);state.editing=i;state.pages=[];$('preview').innerHTML='';$('previewInfo').textContent='Preview cũ đã được hủy vì hồ sơ đang được chỉnh sửa.';scheduleAutoDraftSave(true);$('pdf').disabled=true;$('backEdit').style.display='none';$('newCase').style.display='none';$('title').value=state.current.title;render();window.scrollTo({top:$('drop').getBoundingClientRect().top+scrollY-100,behavior:'smooth'})}
 $('title').addEventListener('change',()=>{state.current.title=$('title').value;scheduleAutoDraftSave(false)});
 $('filenameCaption').addEventListener('change',e=>{state.filenameCaption=e.target.checked;$('filenameCaption').closest('.filenameCaptionBox').classList.toggle('on',state.filenameCaption);if(state.filenameCaption){state.current.items.forEach(it=>{it.caption=fileBaseName(it.file.name)});render();scheduleAutoDraftSave(false);msg('Đã lấy tên file (bỏ phần đuôi) làm thuyết minh cho các ảnh trong mục này.',true)}else{msg('Đã tắt chế độ lấy tên file; ảnh mới sẽ quay về cách thuyết minh bình thường.',true)}});
-$('insertFile').addEventListener('change',async e=>{const fs=[...e.target.files],idx=state.insertIndex;e.target.value='';state.insertIndex=-1;if(idx<0||idx>=state.current.items.length||!fs.length)return;const candidates=[];for(const f of fs){if(!isSupportedImage(f))continue;const key=f.name+'|'+f.size+'|'+f.lastModified;if(state.current.items.some(x=>x.key===key)||candidates.some(x=>x.key===key))continue;candidates.push({file:f,key,caption:state.filenameCaption?fileBaseName(f.name):'',addSeq:++state.addSeq,rotate:0})}if(!candidates.length){msg('Không có ảnh mới để chèn.',true);return}state.current.items.splice(idx+1,0,...candidates);render();scheduleAutoDraftSave(true);msg(`Đã chèn ${candidates.length} ảnh sau ảnh số ${idx+1}.`,true)});
-$('replaceFile').addEventListener('change',async e=>{const f=e.target.files[0],i=state.replaceIndex;e.target.value='';state.replaceIndex=-1;if(!f||i<0||i>=state.current.items.length)return;if(!isSupportedImage(f)){msg('Định dạng không hỗ trợ. Chỉ nhận JPG/JPEG, PNG, WEBP và GIF.',true);return;}const old=state.current.items[i];const key=f.name+'|'+f.size+'|'+f.lastModified;const dup=state.current.items.some((x,j)=>j!==i&&x.key===key);if(dup){msg('Ảnh này đã có trong mục hiện tại.',true);return}state.current.items[i]={...old,file:f,key,caption:state.filenameCaption?fileBaseName(f.name):old.caption};render();scheduleAutoDraftSave(true);msg(`Đã thay ảnh số ${i+1}; vị trí và phần thuyết minh được giữ nguyên.`,true)});
+$('insertFile').addEventListener('change',async e=>{
+  const files=[...e.target.files],index=state.insertIndex,target=state.current,anchor=target.items[index];
+  e.target.value='';state.insertIndex=-1;
+  if(!anchor||!files.length)return;
+  const {items,rejected}=await makeImageItems(files),pos=target.items.indexOf(anchor);
+  if(target!==state.current||pos<0){msg('Vị trí chèn ảnh đã thay đổi. Vui lòng chọn lại.',true);return}
+  if(!items.length){msg('Không có tệp ảnh hợp lệ để chèn.',true);return}
+  target.items.splice(pos+1,0,...items);render();scheduleAutoDraftSave(true);
+  msg('Đã chèn '+items.length+' ảnh sau ảnh số '+(pos+1)+'.'+(rejected?' Bỏ qua '+rejected+' tệp không hỗ trợ.':''),true);
+});
+$('replaceFile').addEventListener('change',async e=>{
+  const file=e.target.files[0],index=state.replaceIndex,target=state.current,old=target.items[index];
+  e.target.value='';state.replaceIndex=-1;
+  if(!file||!old)return;
+  if(!await isSupportedImage(file)){msg('Không đọc được định dạng ảnh này.',true);return}
+  const pos=target.items.indexOf(old);if(target!==state.current||pos<0){msg('Vị trí thay ảnh đã thay đổi. Vui lòng chọn lại.',true);return}
+  const key=file.name+'|'+file.size+'|'+file.lastModified;
+  target.items[pos]={...old,file,key,caption:state.filenameCaption?fileBaseName(file.name):old.caption};
+  render();scheduleAutoDraftSave(true);msg('Đã thay ảnh số '+(pos+1)+'; vị trí và phần thuyết minh được giữ nguyên.',true);
+});
 function commitCurrent(){if(!state.current.items.length)return null;const g={title:state.current.title,items:state.current.items};if(state.editing>=0){state.groups.splice(state.editing,0,g);state.editing=-1}else{const last=state.groups[state.groups.length-1];if(last&&last.title===g.title)last.items.push(...g.items);else state.groups.push(g)}return g}
 $('saveNext').onclick=()=>{state.current.title=$('title').value;const g=commitCurrent();if(!g)return;state.current={title:$('title').value,items:[]};state.filenameCaption=false;$('filenameCaption').checked=false;$('filenameCaption').closest('.filenameCaptionBox').classList.remove('on');render();scheduleAutoDraftSave(true);msg(`Đã lưu “${g.title}”. Hãy chọn nội dung tiếp theo.`,true);window.scrollTo({top:$('drop').getBoundingClientRect().top+scrollY-100,behavior:'smooth'})};
 $('finish').onclick=()=>{state.current.title=$('title').value;if(state.current.items.length)commitCurrent();$('title').value=state.current.title;state.current={title:'Bản ảnh chi tiết thiệt hại',items:[]};state.filenameCaption=false;$('filenameCaption').checked=false;$('filenameCaption').closest('.filenameCaptionBox').classList.remove('on');render();scheduleAutoDraftSave(true);makePreview()};
@@ -983,8 +1057,8 @@ $('backEdit').onclick=()=>{window.scrollTo({top:$('drop').getBoundingClientRect(
 (function(){try{localStorage.removeItem('pti_gdv');localStorage.removeItem('pti_gdv_custom')}catch(e){}$('gdv').value='';$('gdv').addEventListener('change',()=>scheduleAutoDraftSave(false));})();
 $('driveSearchBtn').onclick=searchDriveRecords;
 $('driveSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchDriveRecords()});
-$('driveSaveProject').onclick=async()=>{const b=$('driveSaveProject');b.disabled=true;try{const result=await window.pti093UploadAll();if(result&&result.failures&&result.failures.length)throw new Error('Còn ảnh chưa được xác nhận tải lên Drive.');if(result&&result.total>result.sent)throw new Error('Chưa xác nhận đủ ảnh trên Drive.');state.localDraftId='';await saveProjectToDrive();await finalizeCompletedSession();setDriveState('Đã lưu thay đổi hồ sơ. Ảnh hiện có đã được xác nhận trên Drive.')}catch(e){msg('Lỗi lưu thay đổi: '+e.message,true)}finally{b.disabled=false}};
-$('driveCreate').onclick=createDriveRecord;
+$('driveSaveProject').onclick=()=>msg('PTI chỉ lưu hồ sơ tại máy.',true);
+$('driveCreate').onclick=()=>msg('PTI chỉ lưu hồ sơ tại máy.',true);
 $('driveSaveDraft').onclick=saveDraftWithoutPhotos;
 $('newCase').onclick=async()=>{const gdv=$('gdv').value==='Nhập tên khác'?($('gdv').dataset.custom||localStorage.getItem('pti_gdv_custom')||''):$('gdv').value,bks=$('bks').value||'',hoso=$('hoso').value||'';if(gdv)localStorage.setItem('pti_gdv',gdv);$('newCase').disabled=true;try{await clearAutoDraft()}catch(e){console.warn(e)}location.reload()};
 
@@ -1069,7 +1143,7 @@ function snapshotGroupsForProject(){
   if(state.current&&state.current.items&&state.current.items.length){
     const g={title:state.current.title,items:state.current.items.slice()};
     const last=groups[groups.length-1];
-    if(last&&last.title===g.title)last.items.push(...g.items);else groups.push(g);
+    if(state.editing>=0)groups.splice(state.editing,0,g);else if(last&&last.title===g.title)last.items.push(...g.items);else groups.push(g);
   }
   return groups.filter(g=>g.items&&g.items.length);
 }
@@ -1323,37 +1397,12 @@ function sameLocalDriveRecord(local,drive){
 }
 async function searchDriveRecords(){
   const keyword=($('driveSearch').value||'').trim(),box=$('driveSearchResults');
-  if(!keyword){box.innerHTML='<div class="muted">Nhập Mã HS, BKS hoặc tên GĐV để tìm.</div>';return}
-  box.innerHTML='<div class="muted">Đang tìm hồ sơ Drive và bản lưu tại máy...</div>';
+  if(!keyword){box.textContent='Nhập Mã HS, BKS hoặc tên GĐV để tìm.';return}
+  box.textContent='Đang tìm bản lưu tại máy...';
+  let rows;try{rows=await getLocalDrafts()}catch(e){box.textContent='Không đọc được bản lưu tại máy: '+(e.message||e);return}
   const variants=searchQueryVariants(keyword);
-  const [driveOutcome,localOutcome]=await Promise.allSettled([
-    Promise.all(variants.map(term=>fetch(PTI093_API+'?action=searchRecords&keyword='+encodeURIComponent(term)+'&_='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})))
-      .then(results=>{const map=new Map();let lastError='';for(const d of results){if(d&&d.success){for(const row of d.results||[])map.set(String(row.recordId||row.id||JSON.stringify(row)),row)}else lastError=d&&d.error||lastError}return {success:map.size>0||results.some(d=>d&&d.success),results:[...map.values()],error:lastError}}),
-    getLocalDrafts()
-  ]);
-  const key=normalizeRecordSearch(keyword);
-  const driveRows=driveOutcome.status==='fulfilled'&&driveOutcome.value.success
-    ?driveOutcome.value.results.filter(r=>recordMatchesQuery(r,keyword)||variants.some(v=>recordMatchesQuery(r,v))).sort((a,b)=>recordTime(b).localeCompare(recordTime(a))):[];
-  // AUTO-DRAFT chỉ phục vụ phục hồi sau F5/reload, KHÔNG phải hồ sơ Local độc lập.
-  // Không đưa AUTO-DRAFT vào kết quả Search để tránh nhầm hồ sơ Drive thành "Tại máy".
-  const localRows=localOutcome.status==='fulfilled'
-    ?localOutcome.value
-      .filter(r=>r.id!==PTI093_AUTO_DRAFT_ID && r.auto!==true)
-      .filter(r=>recordMatchesQuery(r,keyword)||variants.some(v=>recordMatchesQuery(r,v)))
-      .sort((a,b)=>recordTime(b).localeCompare(recordTime(a))):[];
-  if(driveOutcome.status==='rejected'||(driveOutcome.status==='fulfilled'&&!driveOutcome.value.success)){
-    const err=driveOutcome.status==='rejected'?driveOutcome.reason:driveOutcome.value.error;
-    if(!localRows.length){box.innerHTML='<div class="muted">Không truy cập được hồ sơ Drive: '+String(err||'Lỗi tìm kiếm')+'</div>';return}
-  }
-  if(localOutcome.status==='rejected'&&!driveRows.length){box.innerHTML='<div class="muted">Không đọc được bản lưu tại máy: '+String(localOutcome.reason&&localOutcome.reason.message||localOutcome.reason)+'</div>';return}
-  const uniqueLocal=[],seenLocal=new Set();
-  for(const row of localRows){const id=String(row.id||row.recordId||'');if(!seenLocal.has(id)){seenLocal.add(id);uniqueLocal.push(row)}}
-  const visibleDrive=driveRows.filter(row=>!uniqueLocal.some(local=>!local.fromPdfExport&&sameLocalDriveRecord(local,row)));
-  const results=[
-    ...uniqueLocal.map(row=>({source:'local',row,time:recordTime(row)})),
-    ...visibleDrive.map(row=>({source:'drive',row,time:recordTime(row)}))
-  ].sort((a,b)=>b.time.localeCompare(a.time)||(a.source==='local'?-1:1));
-  if(!results.length){box.innerHTML='<div class="muted">Không tìm thấy hồ sơ phù hợp. Thử Mã HS, BKS, tên GĐV hoặc chữ cái đầu của họ tên (ví dụ: nmn).</div>';return}
+  const results=rows.filter(r=>r.auto!==true&&r.id!==PTI093_AUTO_DRAFT_ID&&(r.storageType==='local'||String(r.id).startsWith('LOCAL-'))).filter(r=>recordMatchesQuery(r,keyword)||variants.some(v=>recordMatchesQuery(r,v))).sort((a,b)=>recordTime(b).localeCompare(recordTime(a))).map(row=>({source:'local',row,time:recordTime(row)}));
+  if(!results.length){box.innerHTML='<div class="muted">Không tìm thấy bản lưu tại máy phù hợp. Thử Mã HS, BKS, tên GĐV hoặc chữ cái đầu của họ tên (ví dụ: nmn).</div>';return}
   box.innerHTML='';
   const summary=document.createElement('div');summary.className='searchSummary';
   const count=document.createElement('strong');count.textContent='Tìm thấy '+results.length+' hồ sơ';
@@ -1382,8 +1431,7 @@ async function searchDriveRecords(){
       const originalText=button.textContent;
       button.textContent=source==='local'?'⏳ Đang tải từ '+deviceStorageLabel()+'...':'⏳ Đang tải từ Drive...';
       try{
-        if(source==='local')await openLocalDraft(row.id);
-        else await openRecordFromDrive(row.recordId||row.id);
+        await openLocalDraft(row.id);
       }catch(e){
         setDriveState('Không tải được hồ sơ: '+e.message,false);
         msg('Lỗi mở hồ sơ: '+e.message,true);
@@ -1392,7 +1440,7 @@ async function searchDriveRecords(){
         button.textContent=originalText;
       }
     };
-    action.appendChild(button);tr.append(hồ,src,gdv,time,status,action);tbody.appendChild(tr);
+    hồ.appendChild(button);button.classList.add('recordOpenPrimary');tr.append(hồ,src,gdv,time,status,action);tbody.appendChild(tr);
   }
   wrap.appendChild(table);box.appendChild(wrap);
 }
@@ -1887,6 +1935,7 @@ async function saveLocalDraft({pdfGroups}={}){
   const existingLocalId=String(state.localDraftId||'').startsWith('LOCAL-')?state.localDraftId:'';
   const id=(!isPdfDraft&&existingLocalId)||('LOCAL-'+new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14)+'-'+Math.random().toString(36).slice(2,7).toUpperCase());
   const total=groups.reduce((n,g)=>n+g.items.length,0);
+  if(!isPdfDraft){$('driveId').textContent='💻 ID hồ sơ local: '+id;$('driveId').classList.remove('hidden')}
   progress(3,'Đang chuẩn bị lưu tại máy…','Đang đọc thông tin hồ sơ');
   if(!isPdfDraft){
     for(const g of [...(state.groups||[]),state.current||{}])for(const it of (g.items||[])){
@@ -1977,14 +2026,14 @@ async function openLocalDraft(id){
     });
     if(items.length)groups.push({title:g.title||'Bản ảnh chi tiết thiệt hại',items});
   });
-  if(!String(id).startsWith('LOCAL-')){
-    state.driveRecordId=id;sessionStorage.setItem('pti_driveRecordId',id);localStorage.setItem('pti_driveRecordId',id);
-  }else{
-    state.driveRecordId='';sessionStorage.removeItem('pti_driveRecordId');localStorage.removeItem('pti_driveRecordId');
-  }
+  state.driveRecordId='';sessionStorage.removeItem('pti_driveRecordId');localStorage.removeItem('pti_driveRecordId');
   state.localDraftId=id;
+  state.filenameCaption=false;$('filenameCaption').checked=false;$('filenameCaption').closest('.filenameCaptionBox').classList.remove('on');
+  state.pages=[];state.pageDefs=[];$('preview').innerHTML='';$('previewInfo').textContent='Chưa có preview.';$('pdf').disabled=true;$('backEdit').style.display='none';$('newCase').style.display='none';
   $('bks').value=meta.bks||'';
   $('hoso').value=meta.caseNumber||'';
+  setDateDMY(meta.date||'');$('date').setCustomValidity('');
+  $('garage').value=meta.garage||'';
   const gdv=meta.gdv||'';
   if([...$('gdv').options].some(o=>o.value===gdv))$('gdv').value=gdv;
   else if(gdv){$('gdv').value='Nhập tên khác';$('gdv').dataset.custom=gdv}
@@ -1997,7 +2046,7 @@ async function openLocalDraft(id){
     state.groups=groups;
     state.editing=groups.length;
   }else{
-    state.groups=groups.slice(1);state.current=groups[0]||{title:'Bản ảnh chi tiết thiệt hại',items:[]};state.editing=-1;
+    state.groups=groups.slice(1);state.current=groups[0]||{title:'Bản ảnh chi tiết thiệt hại',items:[]};state.editing=groups.length?0:-1;
   }
   state.addSeq=0;[...state.groups,state.current].forEach(g=>g.items.forEach(it=>state.addSeq=Math.max(state.addSeq,it.addSeq||0)));
   $('title').value=state.current.title;
@@ -2005,7 +2054,7 @@ async function openLocalDraft(id){
   finishOpenLoad(source,loadedCount);
   setDriveState('✓ Đã tải hoàn tất ảnh từ '+source+' · '+loadedCount+' ảnh.');
   render();renderLayout();
-  msg(missing?'Đã mở nháp nhưng thiếu dữ liệu của '+missing+' ảnh trong kho trình duyệt.':'✓ Đã tải hoàn tất ảnh từ '+source+'. Có thể chỉnh sửa, lưu lại hoặc tạo hồ sơ Drive.',true);
+  msg(missing?'Đã mở nháp nhưng thiếu dữ liệu của '+missing+' ảnh trong kho trình duyệt.':'✓ Đã tải hoàn tất ảnh từ '+source+'. Có thể chỉnh sửa và lưu lại tại máy.',true);
   window.scrollTo({top:$('drop').getBoundingClientRect().top+scrollY-100,behavior:'smooth'});
 }
 function showLocalSaveConfirm(n){
@@ -2220,7 +2269,7 @@ window.pti093UploadAll = async function(){
     return {sent,total,failures};
   }
 }
-$('driveCreate').onclick=createDriveRecord;
+$('driveCreate').onclick=()=>msg('PTI chỉ lưu hồ sơ tại máy.',true);
 render();renderLayout();
 ['bks','hoso','gdv','date','garage'].forEach(id=>{const el=$(id);if(!el)return;el.addEventListener('input',()=>{if(id==='gdv'&&el.value)localStorage.setItem('pti_gdv',el.value);scheduleAutoDraftSave(false)});el.addEventListener('change',()=>scheduleAutoDraftSave(false))});
 restoreAutoDraft();
@@ -2278,15 +2327,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <main class="hg-main">
 <div class="hg-intro"><strong>Quy trình làm một bản ảnh</strong><div class="hg-flow"><div><span class="hg-num">1</span>Nhập hồ sơ</div><div><span class="hg-num">2</span>Thêm ảnh</div><div><span class="hg-num">3</span>Sắp xếp, thuyết minh</div><div><span class="hg-num">4</span>Kiểm tra Preview</div><div><span class="hg-num">5</span>Xuất PDF / lưu tại máy</div></div><p style="margin-top:10px;font-size:13px">Các hình dưới đây là sơ đồ minh họa thao tác, không phải dữ liệu hồ sơ thật. Có thể đóng hướng dẫn để tiếp tục bản ảnh đang làm.</p></div>
 <section class="hg-section" id="hg1"><h2><span class="hg-num">1</span> Nhập thông tin và chọn bố cục</h2><div class="hg-cols"><div><ol><li>Chọn <b>GĐV / Thụ lý</b> trong danh sách. Nếu thiếu tên, liên hệ người quản trị danh sách GĐV để bổ sung.</li><li>Điền <b>Mã hồ sơ, Biển số xe, Ngày giám định, Garage/địa điểm giám định</b>.</li><li>Chọn ngày bằng nút lịch 📅 hoặc nhập theo dd/mm/yyyy.</li><li>Chọn 1, 2, 3, 4, 6 hoặc 8 ảnh/trang và khổ A4 dọc/ngang. Xem minh họa bố cục trước khi làm.</li></ol><div class="hg-note">Chọn ít ảnh/trang khi cần nhìn rõ chi tiết thiệt hại. Bố cục trang cuối vẫn giữ số ô đã chọn.</div></div><div class="hg-example"><small>Ví dụ bố cục</small><div class="hg-field">Mã hồ sơ <span>HS-MINH-HOA</span></div><div class="hg-field">Biển số xe <span>15A-123.45</span></div><span class="hg-pill">1</span><span class="hg-pill">2</span><span class="hg-pill">3</span><span class="hg-pill">4</span><span class="hg-pill hg-primary">6</span><span class="hg-pill">8</span><div><span class="hg-pill hg-primary">A4 dọc</span><span class="hg-pill">A4 ngang</span></div><div class="hg-grid"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div></div></section>
-<section class="hg-section" id="hg2"><h2><span class="hg-num">2</span> Thêm ảnh vào từng nội dung</h2><div class="hg-cols"><div><ol><li>Ở <b>Nội dung đang làm</b>, chọn bản ảnh chi tiết thiệt hại, hiện trường, giấy tờ liên quan hoặc ảnh xác minh hiện trường.</li><li>Kéo ảnh từ thư mục máy tính vào vùng nhận ảnh hoặc bấm <b>Chọn ảnh</b> để chọn một/nhiều file.</li><li>Trên PC dùng Chrome/Edge, có thể bấm <b>Chọn thư mục</b> để thêm cả thư mục ảnh.</li><li>Web hỗ trợ JPG/JPEG, PNG, WEBP và GIF. Nếu ảnh đã có trong cùng mục, hệ thống có thể bỏ qua khi thêm lại; cần lưu sang mục khác hoặc chọn tệp khác khi muốn minh họa thêm.</li></ol></div><div class="hg-example"><small>Vùng chọn ảnh</small><div class="hg-drop"><div style="font-size:30px">▧</div><b>Kéo thả ảnh vào đây</b><div><span class="hg-pill hg-primary">Chọn ảnh</span><span class="hg-pill">Chọn thư mục</span></div></div><div class="hg-photos"><div class="hg-photo"><div class="hg-thumb">Ảnh 1</div>Tổng thể</div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div>Chi tiết</div><div class="hg-photo"><div class="hg-thumb">Ảnh 3</div>Chi tiết</div></div></div></div></section>
-<section class="hg-section" id="hg3"><h2><span class="hg-num">3</span> Chọn một hoặc nhiều ảnh</h2><div class="hg-cols"><div class="hg-example"><small>Ví dụ: chọn ảnh 1 và 3</small><div class="hg-photos"><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 1</div>Đã chọn</div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div>Không chọn</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 3</div>Đã chọn</div></div><span class="hg-pill">▧ Khoanh chọn ảnh</span><span class="hg-pill hg-primary">✎ Chú thích gộp (2)</span></div><div><ul><li><b>Nhấp vào vùng ảnh:</b> chọn hoặc bỏ chọn ảnh đó.</li><li><b>Ctrl (Windows) / Cmd (Mac) + nhấp:</b> chọn nhiều ảnh rời nhau.</li><li><b>Shift + nhấp:</b> chọn một dải ảnh liên tiếp từ ảnh đã chọn đến ảnh vừa nhấp.</li><li><b>Khoanh chọn ảnh:</b> bật chế độ rồi kéo chuột bao quanh nhiều ảnh.</li><li>Trên màn hình cảm ứng, chạm lần lượt các vùng ảnh để chọn/bỏ chọn.</li><li>Nhấp vùng trống để bỏ nhóm chọn. Sau khi áp dụng chú thích gộp, nhóm tự bỏ chọn.</li></ul></div></div><div class="hg-note">Khi đã chọn nhiều ảnh, nhấp chuột phải lên một ảnh trong nhóm rồi chọn <b>Chú thích gộp ảnh…</b> để nhập thuyết minh chung.</div></section>
-<section class="hg-section" id="hg4"><h2><span class="hg-num">4</span> Viết và sửa tên thuyết minh hàng loạt</h2><div class="hg-cols"><div><h3>Thuyết minh từng ảnh</h3><p>Nhấp ô thuyết minh bên dưới ảnh, nhập hoặc sửa nội dung. Dùng Tab để chuyển sang ô tiếp theo; Shift + Tab để quay lại. Hệ thống chuẩn hóa chữ khi rời ô.</p><h3>Thuyết minh gộp</h3><ol><li>Chọn các ảnh cần đặt cùng một thuyết minh.</li><li>Bấm <b>Chú thích gộp</b>, nhấp ô thuyết minh của nhóm, hoặc chuột phải → Chú thích gộp ảnh….</li><li>Nếu các ảnh có cùng thuyết minh, nội dung cũ được điền sẵn để sửa nhanh.</li><li>Nhập nội dung mới, kiểm tra bản AutoCorrect rồi bấm <b>Áp dụng</b> hoặc Enter. Toàn bộ ảnh đã chọn được cập nhật.</li></ol></div><div class="hg-example"><small>Ví dụ: sửa 3 ảnh cùng lúc</small><div class="hg-photos"><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 1</div>Cản trước</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 2</div>Cản trước</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 3</div>Cản trước</div></div><div class="hg-field">Nội dung chú thích<span>Cản trước bên trái bị trầy xước</span></div><span class="hg-pill">Hủy</span><span class="hg-pill hg-primary">Áp dụng</span><p style="margin-top:10px;font-size:13px">Kết quả: cả 3 ảnh có thuyết minh mới, hết đánh dấu chọn.</p></div></div><h3>Lấy tên file làm thuyết minh</h3><p>Tích ô <b>Lấy tên file làm thuyết minh</b> để tự lấy tên tệp (bỏ phần đuôi .jpg, .png...) cho các ảnh hiện tại và ảnh thêm mới trong mục. Bỏ tích để ảnh thêm sau không tự lấy tên file.</p><div class="hg-note hg-warning">Bật tùy chọn này sẽ thay nội dung thuyết minh hiện tại của cả mục. Thao tác thuyết minh chỉ đổi chữ xuất hiện trên bản ảnh, không đổi tên file ảnh gốc trên máy.</div></section>
-<section class="hg-section" id="hg5"><h2><span class="hg-num">5</span> Xem phóng to, chèn, thay, xoay, xóa và đổi thứ tự</h2><div class="hg-cols"><div class="hg-tools"><div class="hg-tool"><span class="hg-pill">👁 Xem</span><div>Mở ảnh lớn, xem thuyết minh phía dưới nếu có. Dùng ‹ hoặc › để đi ảnh trước/sau; ảnh đầu và cuối chỉ hiện mũi tên phù hợp. Bấm × để đóng.</div></div><div class="hg-tool"><span class="hg-pill">＋ Chèn</span><div>Bấm dấu cộng trên ảnh tại vị trí muốn bổ sung, chọn file. Ảnh mới nằm ngay sau ảnh đó.</div></div><div class="hg-tool"><span class="hg-pill">🖼 Thay</span><div>Chọn ảnh mới thay cho ảnh cũ, giữ nguyên vị trí; giữ thuyết minh cũ trừ khi bật lấy tên file.</div></div><div class="hg-tool"><span class="hg-pill">↻ Xoay</span><div>Mỗi lần bấm xoay 90°. Xem lại hướng ảnh trước khi xuất.</div></div><div class="hg-tool"><span class="hg-pill">🗑 Xóa</span><div>Xóa riêng ảnh đó. Muốn bỏ tất cả ảnh trong mục hiện tại, chọn “Xóa ảnh của mục này” và xác nhận. Kiểm tra đúng mục trước khi xóa.</div></div></div><div class="hg-example"><small>Minh họa trình xem ảnh lớn</small><div class="hg-view"><b>‹</b><div class="hg-thumb">Ảnh 2 / 3</div><b>›</b></div><div class="hg-caption">Cản trước bên trái bị trầy xước</div><small style="margin-top:12px">Chèn sau ảnh 1</small><div class="hg-photos"><div class="hg-photo"><div class="hg-thumb">Ảnh 1</div></div><div class="hg-photo hg-picked"><div class="hg-thumb">＋ Ảnh mới</div></div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div></div></div></div></div><h3>Đổi thứ tự ảnh</h3><p>Kéo thả ảnh đến vị trí mong muốn; trên màn hình cảm ứng, chạm giữ ngắn rồi kéo. Nên sắp xếp từ ảnh tổng thể đến ảnh chi tiết. Khi xem ảnh lớn trên màn hình cảm ứng có thể dùng hai ngón để phóng to.</p></section>
+<section class="hg-section" id="hg2"><h2><span class="hg-num">2</span> Thêm ảnh vào từng nội dung</h2><div class="hg-cols"><div><ol><li>Ở <b>Nội dung đang làm</b>, chọn bản ảnh chi tiết thiệt hại, hiện trường, giấy tờ liên quan hoặc ảnh xác minh hiện trường.</li><li>Kéo ảnh từ thư mục máy tính vào vùng nhận ảnh hoặc bấm <b>Chọn ảnh</b> để chọn một/nhiều file.</li><li>Trên PC dùng Chrome/Edge, có thể bấm <b>Chọn thư mục</b> để thêm cả thư mục ảnh.</li><li>Web hỗ trợ JPG/JPEG, PNG, WEBP, GIF; HEIC/HEIF nếu trình duyệt giải mã được. Có thể thêm hoặc chèn lại cùng một ảnh nhiều lần trong cùng mục để minh họa các vị trí tổn thất.</li></ol></div><div class="hg-example"><small>Vùng chọn ảnh</small><div class="hg-drop"><div style="font-size:30px">▧</div><b>Kéo thả ảnh vào đây</b><div><span class="hg-pill hg-primary">Chọn ảnh</span><span class="hg-pill">Chọn thư mục</span></div></div><div class="hg-photos"><div class="hg-photo"><div class="hg-thumb">Ảnh 1</div>Tổng thể</div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div>Chi tiết</div><div class="hg-photo"><div class="hg-thumb">Ảnh 3</div>Chi tiết</div></div></div></div></section>
+<section class="hg-section" id="hg3"><h2><span class="hg-num">3</span> Chọn một hoặc nhiều ảnh</h2><div class="hg-cols"><div class="hg-example"><small>Ví dụ: chọn ảnh 1 và 3</small><div class="hg-photos"><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 1</div>Đã chọn</div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div>Không chọn</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 3</div>Đã chọn</div></div><span class="hg-pill">▧ Khoanh chọn ảnh</span><span class="hg-pill hg-primary">✎ Chú thích gộp (2)</span></div><div><ul><li><b>Nhấp vào vùng ảnh:</b> chọn hoặc bỏ chọn ảnh đó.</li><li><b>Ctrl (Windows) / Cmd (Mac) + nhấp:</b> chọn nhiều ảnh rời nhau.</li><li><b>Shift + nhấp:</b> chọn một dải ảnh liên tiếp từ ảnh đã chọn đến ảnh vừa nhấp.</li><li><b>Khoanh chọn ảnh:</b> bật chế độ rồi kéo chuột bao quanh nhiều ảnh.</li><li>Trên màn hình cảm ứng, chạm lần lượt các vùng ảnh để chọn/bỏ chọn.</li><li>Nhấp vùng trống để bỏ nhóm chọn. Sau khi áp dụng chú thích gộp, nhóm tự bỏ chọn.</li></ul></div></div><div class="hg-note">Khi đã chọn nhiều ảnh, nhấp chuột phải lên một ảnh trong nhóm rồi chọn <b>Chú thích</b> hoặc <b>Xoá</b>. Xóa nhóm cần xác nhận số lượng ảnh.</div></section>
+<section class="hg-section" id="hg4"><h2><span class="hg-num">4</span> Viết và sửa tên thuyết minh hàng loạt</h2><div class="hg-cols"><div><h3>Thuyết minh từng ảnh</h3><p>Nhấp ô thuyết minh bên dưới ảnh, nhập hoặc sửa nội dung. Dùng Tab để chuyển sang ô tiếp theo; Shift + Tab để quay lại. Hệ thống chuẩn hóa chữ khi rời ô.</p><h3>Thuyết minh gộp</h3><ol><li>Chọn các ảnh cần đặt cùng một thuyết minh.</li><li>Bấm <b>Chú thích gộp</b>, nhấp ô thuyết minh của nhóm, hoặc chuột phải → Chú thích.</li><li>Nếu các ảnh có cùng thuyết minh, nội dung cũ được điền sẵn để sửa nhanh.</li><li>Nhập nội dung mới, kiểm tra bản AutoCorrect rồi bấm <b>Áp dụng</b> hoặc Enter. Toàn bộ ảnh đã chọn được cập nhật.</li></ol></div><div class="hg-example"><small>Ví dụ: sửa 3 ảnh cùng lúc</small><div class="hg-photos"><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 1</div>Cản trước</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 2</div>Cản trước</div><div class="hg-photo hg-picked"><div class="hg-thumb">✓ Ảnh 3</div>Cản trước</div></div><div class="hg-field">Nội dung chú thích<span>Cản trước bên trái bị trầy xước</span></div><span class="hg-pill">Hủy</span><span class="hg-pill hg-primary">Áp dụng</span><p style="margin-top:10px;font-size:13px">Kết quả: cả 3 ảnh có thuyết minh mới, hết đánh dấu chọn.</p></div></div><h3>Lấy tên file làm thuyết minh</h3><p>Tích ô <b>Lấy tên file làm thuyết minh</b> để tự lấy tên tệp (bỏ phần đuôi .jpg, .png...) cho các ảnh hiện tại và ảnh thêm mới trong mục. Bỏ tích để ảnh thêm sau không tự lấy tên file.</p><div class="hg-note hg-warning">Bật tùy chọn này sẽ thay nội dung thuyết minh hiện tại của cả mục. Thao tác thuyết minh chỉ đổi chữ xuất hiện trên bản ảnh, không đổi tên file ảnh gốc trên máy.</div></section>
+<section class="hg-section" id="hg5"><h2><span class="hg-num">5</span> Xem phóng to, chèn, thay, xoay, xóa và đổi thứ tự</h2><div class="hg-cols"><div class="hg-tools"><div class="hg-tool"><span class="hg-pill">👁 Xem</span><div>Mở ảnh lớn, xem thuyết minh phía dưới nếu có. Dùng ‹ hoặc › để đi ảnh trước/sau; ảnh đầu và cuối chỉ hiện mũi tên phù hợp. Bấm × để đóng.</div></div><div class="hg-tool"><span class="hg-pill">＋ Chèn</span><div>Bấm dấu cộng trên ảnh tại vị trí muốn bổ sung, chọn file. Ảnh mới nằm ngay sau ảnh đó.</div></div><div class="hg-tool"><span class="hg-pill">🖼 Thay</span><div>Chọn ảnh mới thay cho ảnh cũ, giữ nguyên vị trí; giữ thuyết minh cũ trừ khi bật lấy tên file.</div></div><div class="hg-tool"><span class="hg-pill">↻ Xoay</span><div>Mỗi lần bấm xoay 90°. Xem lại hướng ảnh trước khi xuất.</div></div><div class="hg-tool"><span class="hg-pill">🗑 Xóa</span><div>Xóa riêng ảnh đó. Muốn xoá nhiều ảnh, chọn nhóm → chuột phải → Xoá → xác nhận số lượng. “Xóa ảnh của mục này” xóa toàn bộ ảnh trong mục hiện tại.</div></div></div><div class="hg-example"><small>Minh họa trình xem ảnh lớn</small><div class="hg-view"><b>‹</b><div class="hg-thumb">Ảnh 2 / 3</div><b>›</b></div><div class="hg-caption">Cản trước bên trái bị trầy xước</div><small style="margin-top:12px">Chèn sau ảnh 1</small><div class="hg-photos"><div class="hg-photo"><div class="hg-thumb">Ảnh 1</div></div><div class="hg-photo hg-picked"><div class="hg-thumb">＋ Ảnh mới</div></div><div class="hg-photo"><div class="hg-thumb">Ảnh 2</div></div></div></div></div><h3>Đổi thứ tự ảnh</h3><p>Kéo thả ảnh đến vị trí mong muốn; trên màn hình cảm ứng, chạm giữ ngắn rồi kéo. Nên sắp xếp từ ảnh tổng thể đến ảnh chi tiết. Khi xem ảnh lớn trên màn hình cảm ứng có thể dùng hai ngón để phóng to.</p></section>
 <section class="hg-section" id="hg6"><h2><span class="hg-num">6</span> Lưu từng nội dung và kiểm tra Preview</h2><ol><li>Nếu còn nhóm ảnh khác, chọn <b>Lưu mục này & thêm nội dung tiếp theo</b>. Chọn loại nội dung tiếp theo và thêm ảnh.</li><li>Muốn sửa mục đã lưu, tìm trong “Các nội dung đã lưu” rồi bấm <b>Sửa</b>. Lưu mục hiện tại trước khi chuyển sang sửa mục cũ để tránh mất ảnh chưa lưu.</li><li>Khi đã đủ, bấm <b>Kết thúc & xem Preview</b>. Xem từng trang, tiêu đề, mã hồ sơ, biển số, hướng ảnh, thứ tự ảnh và thuyết minh.</li><li>Nếu chưa đúng, đóng Preview hoặc bấm <b>Quay lại chỉnh sửa</b>, sửa rồi tạo lại Preview.</li></ol><div class="hg-example"><small>Chọn theo tình huống</small><span class="hg-pill hg-primary">✓ Lưu mục này & thêm nội dung tiếp theo</span> khi còn mục khác<br><span class="hg-pill hg-primary">👁 Kết thúc & xem Preview</span> khi đã đủ ảnh</div></section>
 <section class="hg-section" id="hg7"><h2><span class="hg-num">7</span> Xuất PDF và bảo toàn chất lượng ảnh</h2><ol><li>Trong Preview, bấm <b>Xuất PDF A4</b>. Chất lượng ban đầu của phiên bản hiện tại là 250 DPI, JPEG 90%.</li><li>Nếu bản ảnh có <b>trên 50 ảnh</b>, hệ thống hỏi có lưu nháp trước khi xuất không. Chọn <b>Đồng ý</b> để lưu nháp tại máy rồi xuất; <b>Huỷ</b> để bỏ qua lưu nháp và vẫn xuất PDF.</li><li>Hệ thống ước lượng dung lượng PDF. Nếu phù hợp giới hạn, tải PDF trực tiếp. Nếu lớn hơn giới hạn gần 10 MB, chọn cách xuất bên dưới.</li></ol><div class="hg-cols"><div class="hg-example"><b>Đồng ý · Chia PDF chất lượng cao</b><p>Giữ chất lượng tối đa, chia các trang tuần tự thành nhiều file sát dưới 10 MB khi có thể; phần cuối chứa trang còn lại. Ưu tiên cho ảnh chi tiết. Sau khi tạo xong, bấm tải từng phần hoặc Tải trọn bộ PDF (.zip).</p></div><div class="hg-example"><b>Bỏ qua · Xuất 1 PDF nén</b><p>Chọn khi cần một file dưới 10 MB. Hệ thống giảm chất lượng/độ phân giải nếu cần, ảnh có thể kém nét khi phóng to.</p></div></div><div class="hg-note">Nút Hủy ở hộp lựa chọn chia/nén sẽ dừng xuất. Chờ thanh tiến trình hoàn tất; kiểm tra file đã tải xuống, hoặc bảng chia sẻ/lưu tệp trên iPhone, trước khi đóng trang. Với file lớn nên lưu nháp hoặc lưu ảnh tại máy trước.</div></section>
 <section class="hg-section" id="hg8"><h2><span class="hg-num">8</span> Lưu tại máy và mở lại để sửa</h2><div class="hg-cols"><div><ol><li>Điền Mã HS hoặc BKS để dễ tìm lại.</li><li>Bấm <b>Lưu ảnh tại máy</b> ở khu vực Preview &amp; xuất PDF.</li><li>Đọc thông báo xác nhận, kiểm tra số ảnh rồi bấm <b>Xác nhận &amp; lưu</b>.</li><li>Chờ thanh tiến trình đến khi báo lưu thành công và ghi nhận ID hồ sơ tại máy.</li><li>Khi mở bản đã lưu và chỉnh sửa, bấm <b>Lưu ảnh tại máy</b> một lần nữa để lưu thay đổi.</li></ol></div><div class="hg-example"><small>Minh họa lưu tại máy</small><span class="hg-pill hg-primary">💻 Lưu ảnh tại máy</span><div class="hg-field">Xác nhận lưu ảnh tại máy<span>Ảnh, thuyết minh, thứ tự và thông tin hồ sơ được lưu trong trình duyệt trên thiết bị này.</span></div><span class="hg-pill">Hủy</span><span class="hg-pill hg-primary">✓ Xác nhận &amp; lưu</span><div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--hg)">Đã lưu tại máy · 100%</div><div style="height:8px;margin:6px 0;border-radius:8px;background:var(--hg)"></div></div></div><h3>Tìm và mở bản đã lưu</h3><div class="hg-example"><small>Minh họa tìm hồ sơ</small><div class="hg-field"><span>15A-123.45</span></div><span class="hg-pill hg-primary">🔎 Tìm hồ sơ</span><div style="margin-top:9px"><span class="hg-pill">💻 Tại máy</span><span class="hg-pill">Mở bản tại máy</span></div></div><ol><li>Nhập Mã HS, BKS hoặc tên GĐV vào ô tìm kiếm và bấm <b>Tìm hồ sơ</b>.</li><li>Kiểm tra mã hồ sơ, biển số và ngày cập nhật; chọn kết quả có nguồn <b>Tại máy</b> → <b>Mở bản tại máy</b>. Chờ tải ảnh rồi chỉnh sửa.</li><li>Sau khi hoàn tất, bấm <b>Làm bản ảnh mới</b> để bắt đầu hồ sơ khác.</li></ol><div class="hg-note hg-warning">Ảnh và dữ liệu lưu tại máy chỉ có trong trình duyệt/thiết bị đã lưu, không tự chuyển sang thiết bị khác. F5/reload trong cùng phiên có cơ chế khôi phục nháp tự động; không dùng nháp tự động thay cho lưu chủ động. Trước khi đóng tab hoặc trình duyệt, hãy lưu nếu còn cần sửa. Xóa dữ liệu trình duyệt có thể làm mất bản lưu tại máy.</div></section>
 <section class="hg-section" id="hg9"><h2><span class="hg-num">9</span> Xử lý nhanh khi gặp vấn đề</h2><div class="hg-tools"><div class="hg-tool"><b>Không thấy ảnh</b><div>Kiểm tra file có mở được trên máy, đúng định dạng JPG/JPEG, PNG, WEBP hoặc GIF và chưa có trong mục đang làm; sau đó thử thêm lại.</div></div><div class="hg-tool"><b>Ảnh sai thứ tự</b><div>Đóng Preview, kéo ảnh về đúng vị trí rồi xem trước lại.</div></div><div class="hg-tool"><b>PDF mờ</b><div>Chọn ít ảnh/trang; ưu tiên chia PDF chất lượng cao thay vì nén. Chất lượng ảnh gốc cũng ảnh hưởng kết quả.</div></div><div class="hg-tool"><b>Lưu chưa đủ</b><div>Không đóng tab. Kiểm tra tiến trình, thông báo lỗi và dung lượng bộ nhớ trình duyệt; thử lưu lại. Xác nhận lưu thành công trước khi rời trang.</div></div><div class="hg-tool"><b>Không tìm thấy</b><div>Thử mã hồ sơ, biển số hoặc tên GĐV. Bản tại máy chỉ có trong trình duyệt và thiết bị đã lưu; kiểm tra đúng trình duyệt, không dùng phiên ẩn danh nếu đã lưu ở phiên thường.</div></div></div></section>
-<p class="hg-foot">Hướng dẫn GHÉP ẢNH PTI · Cập nhật 22/12/2026 · Final-v1.14-20261222</p>
+<p class="hg-foot">Hướng dẫn GHÉP ẢNH PTI · Cập nhật 22/12/2026 · Final-v1.15-20261222</p>
 </main></dialog>
 <script id="ptiGuideScript">
 (()=>{const open=document.getElementById('ptiHelpOpen'),dlg=document.getElementById('ptiHelp'),close=document.getElementById('ptiHelpClose');if(!open||!dlg||!close)return;open.addEventListener('click',()=>{if(!dlg.open){dlg.showModal();dlg.scrollTop=0;close.focus({preventScroll:true});}});close.addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>open.focus({preventScroll:true}));dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dlg.close();}},true);dlg.querySelectorAll('.hg-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const target=dlg.querySelector(a.getAttribute('href'));if(target){const head=dlg.querySelector('.hg-head');dlg.scrollTo({top:dlg.scrollTop+target.getBoundingClientRect().top-dlg.getBoundingClientRect().top-head.offsetHeight-10,behavior:'smooth'});}}));})();
